@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#ff4b7d;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+padding:20px;
+}
+
+button{
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4b7d;
+cursor:pointer;
+margin-top:20px;
+}
+
+.slide{
+display:none;
+}
+
+.slide.active{
+display:block;
+}
+
+img{
+width:260px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.heart{
+position:absolute;
+top:-10px;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="slide active">
+<h2>Hey ❤️</h2>
+<p>I made something special for you</p>
+<button onclick="next()">Tap to Start</button>
+</div>
+
+<div class="slide">
+<h2>Do you remember this moment? 😊</h2>
+<img src="photo1.jpg">
+<p>One of my favourite memories with you.</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>Another beautiful memory ❤️</h2>
+<img src="photo2.jpg">
+<p>You make my world brighter.</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1 id="typing"></h1>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+function next(){
+
+if(index===0){
+document.getElementById("music").play();
+}
+
+slides[index].classList.remove("active");
+index++;
+slides[index].classList.add("active");
+
+if(index===3){
+typeMessage();
+}
+}
+
+let text="🎂 Happy Birthday My Love ❤️ I am so lucky to have you in my life.";
+let i=0;
+
+function typeMessage(){
+
+let speed=70;
+
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}
+}
+
+typing();
+}
+
+function createHearts(){
+
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(10+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+}
+
+setInterval(createHearts,300);
+
+</script>
+
+</body>
+</html>
